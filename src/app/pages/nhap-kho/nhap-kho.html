@@ -1,0 +1,120 @@
+<nz-card nzTitle="Phiếu nhập kho">
+    <form nz-form [formGroup]="nhapKhoForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Mã phiếu nhập -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Mã phiếu nhập</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng nhập mã phiếu">
+          <input 
+            nz-input 
+            formControlName="maPhieu" 
+            placeholder="Nhập mã phiếu nhập"
+          />
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Ngày nhập -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Ngày nhập</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng chọn ngày nhập">
+          <nz-date-picker 
+            formControlName="ngayNhap"
+            nzFormat="dd/MM/yyyy"
+            style="width: 100%;"
+          ></nz-date-picker>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Nhà cung cấp (Select) -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Nhà cung cấp</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng chọn nhà cung cấp">
+          <nz-select 
+            formControlName="nhaCungCap"
+            nzPlaceHolder="Chọn nhà cung cấp"
+            nzAllowClear
+          >
+            <nz-option 
+              *ngFor="let item of nhaCungCapList" 
+              [nzValue]="item.value" 
+              [nzLabel]="item.label"
+            ></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Hàng hóa (Select) -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Hàng hóa</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng chọn hàng hóa">
+          <nz-select 
+            formControlName="hangHoa"
+            nzPlaceHolder="Chọn hàng hóa"
+            nzAllowClear
+          >
+            <nz-option 
+              *ngFor="let item of hangHoaList" 
+              [nzValue]="item.value" 
+              [nzLabel]="item.label"
+            ></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Số lượng -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Số lượng</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng nhập số lượng (tối thiểu 1)">
+          <nz-input-number 
+            formControlName="soLuong"
+            [nzMin]="1"
+            [nzStep]="1"
+            style="width: 100%;"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Đơn giá -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Đơn giá</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Vui lòng nhập đơn giá">
+          <nz-input-number 
+            formControlName="donGia"
+            [nzMin]="0"
+            [nzStep]="1000"
+            [nzFormatter]="formatterVND"
+            [nzParser]="parserVND"
+            style="width: 100%;"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Ghi chú (Textarea) -->
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6">Ghi chú</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <textarea 
+            nz-input 
+            formControlName="ghiChu" 
+            placeholder="Nhập ghi chú (nếu có)"
+            [nzAutosize]="{ minRows: 3, maxRows: 5 }"
+          ></textarea>
+        </nz-form-control>
+      </nz-form-item>
+  
+      <!-- Buttons -->
+      <nz-form-item>
+        <nz-form-control [nzSpan]="18" [nzOffset]="6">
+          <button nz-button nzType="primary" [nzLoading]="false" type="submit">
+            <span nz-icon nzType="save"></span>
+            Lưu phiếu nhập
+          </button>
+          <button nz-button nzType="default" (click)="onReset()" style="margin-left: 8px;">
+            <span nz-icon nzType="redo"></span>
+            Làm mới
+          </button>
+        </nz-form-control>
+      </nz-form-item>
+  
+    </form>
+  </nz-card>
